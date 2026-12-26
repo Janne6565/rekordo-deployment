@@ -32,4 +32,4 @@ images:
 - name: ghcr.io/janne6565/rekordo-backend
   newTag: 1.4.0
 - name: ghcr.io/janne6565/rekordo-frontend
-  newTag: 1.2.0
+  newTag: 1.3.0
