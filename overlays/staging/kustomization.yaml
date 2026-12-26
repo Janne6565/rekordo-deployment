@@ -30,6 +30,6 @@ generatorOptions:
 
 images:
 - name: ghcr.io/janne6565/rekordo-backend
-  newTag: main-6ee55e5
+  newTag: main-f9369fb
 - name: ghcr.io/janne6565/rekordo-frontend
   newTag: main-60d5174
