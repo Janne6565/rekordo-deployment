@@ -9,3 +9,4 @@ resources:
   - music-collector-discogs-secret.yaml
   - music-collector-turnstile-secret.yaml
   - music-collector-apple-music-secret.yaml
+  - music-collector-admin-secret.yaml

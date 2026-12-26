@@ -72,6 +72,17 @@ spec:
                   name: music-collector-oauth-secret
                   key: MC_OAUTH_GOOGLE_CLIENT_SECRET
                   optional: true
+            # The admin panel's sign-in at Authentik (rekordo.de/admin). One client for both
+            # environments; the blueprint in cluster-deployment lists both callbacks. Optional:
+            # without the secret /admin says that sign-in is not set up, and nothing else changes.
+            - name: MC_ADMIN_OIDC_CLIENT_ID
+              value: rekordo-admin
+            - name: MC_ADMIN_OIDC_CLIENT_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: music-collector-admin-secret
+                  key: MC_ADMIN_OIDC_CLIENT_SECRET
+                  optional: true
             # Discogs is where the physical pressings are — MusicBrainz has none of the
             # four vinyl editions of Fred again..'s "ten days", for instance. Optional, and
             # the app starts without it: anonymous callers still get results, just at 25
