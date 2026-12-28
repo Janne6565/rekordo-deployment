@@ -32,4 +32,4 @@ images:
 - name: ghcr.io/janne6565/rekordo-backend
   newTag: main-24b9d99
 - name: ghcr.io/janne6565/rekordo-frontend
-  newTag: main-ff97c93
+  newTag: main-9edc345
