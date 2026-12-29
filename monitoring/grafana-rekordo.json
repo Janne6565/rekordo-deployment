@@ -696,6 +696,64 @@
     },
     {
       "id": 13,
+      "type": "timeseries",
+      "title": "Requests / min by platform",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${DS}"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 24,
+        "x": 0,
+        "y": 22
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${DS}"
+          },
+          "editorMode": "code",
+          "expr": "sum by (platform) (rate(rekordo_requests_total{deployment_environment=\"$env\", job=\"rekordo-backend\"}[5m]) * 60)",
+          "range": true,
+          "instant": false,
+          "refId": "A",
+          "legendFormat": "{{platform}}"
+        }
+      ],
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "custom": {
+            "drawStyle": "line",
+            "lineWidth": 1,
+            "fillOpacity": 30,
+            "showPoints": "never",
+            "spanNulls": true,
+            "stacking": {
+              "mode": "normal",
+              "group": "A"
+            }
+          }
+        },
+        "overrides": []
+      },
+      "description": "API requests from the apps and the website, without probes and the admin panel. The platform is the client's own word. Unknown is anything that looks like neither an app nor a browser, so mostly scripts."
+    },
+    {
+      "id": 14,
       "type": "row",
       "title": "Sync & integrity",
       "collapsed": false,
@@ -703,11 +761,11 @@
         "h": 1,
         "w": 24,
         "x": 0,
-        "y": 22
+        "y": 30
       }
     },
     {
-      "id": 14,
+      "id": 15,
       "type": "timeseries",
       "title": "Sync records dropped / min, by kind and reason",
       "datasource": {
@@ -718,7 +776,7 @@
         "h": 8,
         "w": 12,
         "x": 0,
-        "y": 23
+        "y": 31
       },
       "targets": [
         {
@@ -765,7 +823,7 @@
       "description": "A dropped push is a record a phone tried to sync and the backend refused. Sustained non-zero means a client is stuck: it will retry the same poison record forever and that device silently stops syncing."
     },
     {
-      "id": 15,
+      "id": 16,
       "type": "timeseries",
       "title": "Turnstile verifications / min",
       "datasource": {
@@ -776,7 +834,7 @@
         "h": 8,
         "w": 12,
         "x": 12,
-        "y": 23
+        "y": 31
       },
       "targets": [
         {
@@ -823,7 +881,7 @@
       "description": "Bot check on the open auth endpoints. Currently observing rather than refusing."
     },
     {
-      "id": 16,
+      "id": 17,
       "type": "row",
       "title": "Runtime",
       "collapsed": false,
@@ -831,11 +889,11 @@
         "h": 1,
         "w": 24,
         "x": 0,
-        "y": 31
+        "y": 39
       }
     },
     {
-      "id": 17,
+      "id": 18,
       "type": "timeseries",
       "title": "Heap used",
       "datasource": {
@@ -846,7 +904,7 @@
         "h": 8,
         "w": 8,
         "x": 0,
-        "y": 32
+        "y": 40
       },
       "targets": [
         {
@@ -892,7 +950,7 @@
       }
     },
     {
-      "id": 18,
+      "id": 19,
       "type": "timeseries",
       "title": "GC pause",
       "datasource": {
@@ -903,7 +961,7 @@
         "h": 8,
         "w": 8,
         "x": 8,
-        "y": 32
+        "y": 40
       },
       "targets": [
         {
@@ -949,7 +1007,7 @@
       }
     },
     {
-      "id": 19,
+      "id": 20,
       "type": "timeseries",
       "title": "Database connections",
       "datasource": {
@@ -960,7 +1018,7 @@
         "h": 8,
         "w": 8,
         "x": 16,
-        "y": 32
+        "y": 40
       },
       "targets": [
         {
@@ -1030,7 +1088,7 @@
       }
     },
     {
-      "id": 20,
+      "id": 21,
       "type": "row",
       "title": "Collection & community",
       "collapsed": false,
@@ -1038,11 +1096,11 @@
         "h": 1,
         "w": 24,
         "x": 0,
-        "y": 40
+        "y": 48
       }
     },
     {
-      "id": 21,
+      "id": 22,
       "type": "stat",
       "title": "Collectors",
       "datasource": {
@@ -1053,7 +1111,7 @@
         "h": 4,
         "w": 4,
         "x": 0,
-        "y": 41
+        "y": 49
       },
       "targets": [
         {
@@ -1103,7 +1161,7 @@
       "description": "Accounts with at least one record, as opposed to registered accounts."
     },
     {
-      "id": 22,
+      "id": 23,
       "type": "stat",
       "title": "Verified",
       "datasource": {
@@ -1114,7 +1172,7 @@
         "h": 4,
         "w": 4,
         "x": 4,
-        "y": 41
+        "y": 49
       },
       "targets": [
         {
@@ -1163,7 +1221,7 @@
       }
     },
     {
-      "id": 23,
+      "id": 24,
       "type": "stat",
       "title": "Public profiles",
       "datasource": {
@@ -1174,7 +1232,7 @@
         "h": 4,
         "w": 4,
         "x": 8,
-        "y": 41
+        "y": 49
       },
       "targets": [
         {
@@ -1223,7 +1281,7 @@
       }
     },
     {
-      "id": 24,
+      "id": 25,
       "type": "stat",
       "title": "Catalogue entries",
       "datasource": {
@@ -1234,7 +1292,7 @@
         "h": 4,
         "w": 4,
         "x": 12,
-        "y": 41
+        "y": 49
       },
       "targets": [
         {
@@ -1283,7 +1341,7 @@
       }
     },
     {
-      "id": 25,
+      "id": 26,
       "type": "stat",
       "title": "Wishlist entries",
       "datasource": {
@@ -1294,7 +1352,7 @@
         "h": 4,
         "w": 4,
         "x": 16,
-        "y": 41
+        "y": 49
       },
       "targets": [
         {
@@ -1343,7 +1401,7 @@
       }
     },
     {
-      "id": 26,
+      "id": 27,
       "type": "stat",
       "title": "Push devices",
       "datasource": {
@@ -1354,7 +1412,7 @@
         "h": 4,
         "w": 4,
         "x": 20,
-        "y": 41
+        "y": 49
       },
       "targets": [
         {
@@ -1403,7 +1461,7 @@
       }
     },
     {
-      "id": 27,
+      "id": 28,
       "type": "timeseries",
       "title": "Accounts over time",
       "datasource": {
@@ -1414,7 +1472,7 @@
         "h": 8,
         "w": 12,
         "x": 0,
-        "y": 45
+        "y": 53
       },
       "targets": [
         {
@@ -1484,7 +1542,7 @@
       }
     },
     {
-      "id": 28,
+      "id": 29,
       "type": "timeseries",
       "title": "Collection size over time",
       "datasource": {
@@ -1495,7 +1553,7 @@
         "h": 8,
         "w": 12,
         "x": 12,
-        "y": 45
+        "y": 53
       },
       "targets": [
         {
@@ -1565,7 +1623,7 @@
       }
     },
     {
-      "id": 29,
+      "id": 30,
       "type": "timeseries",
       "title": "Sign-ups and records added",
       "datasource": {
@@ -1576,7 +1634,7 @@
         "h": 8,
         "w": 12,
         "x": 0,
-        "y": 53
+        "y": 61
       },
       "targets": [
         {
@@ -1646,7 +1704,7 @@
       }
     },
     {
-      "id": 30,
+      "id": 31,
       "type": "timeseries",
       "title": "Image storage by kind",
       "datasource": {
@@ -1657,7 +1715,7 @@
         "h": 8,
         "w": 12,
         "x": 12,
-        "y": 53
+        "y": 61
       },
       "targets": [
         {
@@ -1714,6 +1772,122 @@
         "overrides": []
       },
       "description": "Orphaned bytes are objects in the bucket no row points at any more. A steadily climbing orphan line means deletes are not cleaning up."
+    },
+    {
+      "id": 32,
+      "type": "timeseries",
+      "title": "Sign-ups by platform, 24h",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${DS}"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 69
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${DS}"
+          },
+          "editorMode": "code",
+          "expr": "sum by (platform) (increase(rekordo_signups_total{deployment_environment=\"$env\", job=\"rekordo-backend\"}[1d]))",
+          "range": true,
+          "instant": false,
+          "refId": "A",
+          "legendFormat": "{{platform}}"
+        }
+      ],
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "custom": {
+            "drawStyle": "line",
+            "lineWidth": 1,
+            "fillOpacity": 30,
+            "showPoints": "never",
+            "spanNulls": true,
+            "stacking": {
+              "mode": "normal",
+              "group": "A"
+            }
+          }
+        },
+        "overrides": []
+      },
+      "description": "Rolling 24 hours, counted since backend 1.5.0. increase() extrapolates, so small numbers can come out fractional."
+    },
+    {
+      "id": 33,
+      "type": "timeseries",
+      "title": "Sign-ups by method, 24h",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "${DS}"
+      },
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 69
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "${DS}"
+          },
+          "editorMode": "code",
+          "expr": "sum by (method) (increase(rekordo_signups_total{deployment_environment=\"$env\", job=\"rekordo-backend\"}[1d]))",
+          "range": true,
+          "instant": false,
+          "refId": "A",
+          "legendFormat": "{{method}}"
+        }
+      ],
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "custom": {
+            "drawStyle": "line",
+            "lineWidth": 1,
+            "fillOpacity": 30,
+            "showPoints": "never",
+            "spanNulls": true,
+            "stacking": {
+              "mode": "normal",
+              "group": "A"
+            }
+          }
+        },
+        "overrides": []
+      },
+      "description": "Google, Apple or an e-mail address and password. Rolling 24 hours, counted since backend 1.5.0."
     }
   ]
 }

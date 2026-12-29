@@ -15,6 +15,7 @@ and are the reason this is a rewrite rather than a translation:
     at one replica.
 """
 import json
+from pathlib import Path
 
 DS = {"type": "prometheus", "uid": "${DS}"}
 ENV = 'deployment_environment="$env", job="rekordo-backend"'
@@ -119,6 +120,11 @@ ts("Errors by route",
    12, y, unit="reqps",
    desc="Both 4xx and 5xx: a spike of CLIENT_ERROR on one route is usually a client shipping a bad payload, which is worth seeing next to the 5xx.")
 y += 8
+ts("Requests / min by platform",
+   [(f"sum by (platform) (rate(rekordo_requests_total{{{ENV}}}[5m]) * 60)", "{{platform}}")],
+   0, y, w=24, unit="short", stack=True, fill=30,
+   desc="API requests from the apps and the website, without probes and the admin panel. The platform is the client's own word. Unknown is anything that looks like neither an app nor a browser, so mostly scripts.")
+y += 8
 
 # --------------------------------------------------------- Sync & integrity
 y = row("Sync & integrity", y)
@@ -177,6 +183,15 @@ ts("Image storage by kind",
    12, y, unit="bytes", stack=False,
    desc="Orphaned bytes are objects in the bucket no row points at any more. A steadily climbing orphan line means deletes are not cleaning up.")
 y += 8
+ts("Sign-ups by platform, 24h",
+   [(f"sum by (platform) (increase(rekordo_signups_total{{{ENV}}}[1d]))", "{{platform}}")],
+   0, y, unit="short", stack=True, fill=30,
+   desc="Rolling 24 hours, counted since backend 1.5.0. increase() extrapolates, so small numbers can come out fractional.")
+ts("Sign-ups by method, 24h",
+   [(f"sum by (method) (increase(rekordo_signups_total{{{ENV}}}[1d]))", "{{method}}")],
+   12, y, unit="short", stack=True, fill=30,
+   desc="Google, Apple or an e-mail address and password. Rolling 24 hours, counted since backend 1.5.0.")
+y += 8
 
 dashboard = {
     "uid": "rekordo",
@@ -203,8 +218,8 @@ dashboard = {
     "panels": panels,
 }
 
-out = "/Users/jannekeipert/projects/music-collector/music-collector-deployment/monitoring/grafana-rekordo.json"
-with open(out, "w") as f:
+out = Path(__file__).with_name("grafana-rekordo.json")
+with open(out, "w", newline="\n") as f:
     json.dump(dashboard, f, indent=2, sort_keys=False)
     f.write("\n")
 print(f"wrote {out}: {len([p for p in panels if p['type'] != 'row'])} panels, "
