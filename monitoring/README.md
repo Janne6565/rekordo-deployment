@@ -2,10 +2,9 @@
 
 ## Grafana Cloud (current)
 
-`grafana-rekordo.json` — the Rekordo dashboard on `janne6565.grafana.net`, uid `rekordo`.
-One dashboard, five rows: Overview, Traffic & latency, Sync & integrity, Runtime,
-Collection & community. Variables: `DS` (datasource) and `env` (`prod` / `staging`,
-from the `deployment_environment` label).
+The Rekordo dashboard on `janne6565.grafana.net` (uid `rekordo`) lives in the private
+`Janne6565/grafana-dashboards` repo as `apps/rekordo.json`. Grafana syncs it from there, so
+change it in that repo or save it in the UI, never by importing a file from here.
 
 **Rekordo reaches Grafana Cloud over OTLP, so the metric names are NOT the ones the old
 SigNoz dashboards used.** Micrometer's OTLP registry publishes durations in
@@ -14,16 +13,6 @@ SigNoz dashboards used.** Micrometer's OTLP registry publishes durations in
 Latency is a summary with a `quantile` label (client-side percentiles), so
 `histogram_quantile()` does not apply and the percentiles cannot be re-aggregated
 across replicas; `max by (...)` is the honest reducer at one replica.
-
-Regenerate with the script that built it rather than hand-editing, then apply:
-
-    curl -s -X POST https://janne6565.grafana.net/api/dashboards/db \
-      -H "Authorization: Bearer $GRAFANA_SA_TOKEN" -H 'Content-Type: application/json' \
-      -d "$(python3 -c 'import json;print(json.dumps({"dashboard":json.load(open("monitoring/grafana-rekordo.json")),"overwrite":True}))')"
-
-The token is a **Grafana service account token** (`glsa_…`, Administration → Users and
-access → Service accounts), not the `glc_…` Cloud access-policy token used for
-ingest/queries — that one 401s against the Grafana instance API.
 
 ## SigNoz (legacy)
 
